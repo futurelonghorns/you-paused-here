@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-screen="start">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You Paused Here</title>
+  <meta name="description" content="Scroll a pretend feed. See what it worked out from your pauses alone, then undo one and watch the feed change.">
+  <meta name="theme-color" content="#e5007d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5007d'/%3E%3Cpath d='M12 9v14M20 9v14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript>You Paused Here needs JavaScript, because the feed and its model run inside this page.</noscript>
+
+  <main>
+    <section id="start">
+      <h1 class="title" id="title">You paused here</h1>
+      <div class="start-words">
+        <p class="lead">Scroll 24 posts the way you normally would. See what the feed worked out about you. Then undo a pause and watch it change.</p>
+        <button class="button" id="begin" type="button">Start scrolling</button>
+        <p>It times how long you stop on each post. Nothing leaves this page.</p>
+        <button class="link" id="show-example" type="button">In a hurry? See an example result</button>
+      </div>
+    </section>
+
+    <section id="feed" aria-label="A pretend social feed" hidden>
+      <div id="stage" aria-live="polite"></div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <button class="next" id="next" type="button" aria-label="Next post">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </section>
+
+    <article id="file" hidden>
+      <section class="night" id="longest" tabindex="-1">
+        <p class="example-note" hidden>An example: a pretend visitor who lingered on worrying posts. “You” means them.</p>
+        <h2>You never pressed like. There was no like button.</h2>
+        <div class="longest-stop">
+          <p class="lead">It only timed how long you stopped. You stopped longest here.</p>
+          <blockquote class="mini"></blockquote>
+          <div class="time"></div>
+          <p class="lead" id="usual"></p>
+        </div>
+        <a class="button" href="#guess">See what it worked out</a>
+      </section>
+
+      <section class="chart" id="guess">
+        <div class="claim">
+          <h2></h2>
+          <p class="lead" id="how-sure"></p>
+          <p id="steered"></p>
+          <button class="button quiet" id="example-instead" type="button" hidden>See an example result</button>
+        </div>
+        <div class="proof">
+          <dl class="compare"></dl>
+          <p id="proof-note"></p>
+          <ol class="pauses"></ol>
+        </div>
+        <div class="odds">
+          <h3>How it got there</h3>
+          <p>It imagined 1,000 versions of you that fit your pauses. This is what they stopped for most.</p>
+          <ol></ol>
+        </div>
+      </section>
+
+      <section class="chart" id="route">
+        <h2>The route it chose for you</h2>
+        <p class="lead" id="map-lead"></p>
+        <p id="map-key"></p>
+        <div class="map-and-panel">
+          <div class="map"></div>
+          <div class="panel" aria-live="polite"></div>
+        </div>
+        <div class="swaps" id="swaps"></div>
+      </section>
+
+      <section class="chart" id="how">
+        <h2>How it works</h2>
+        <p class="lead">The feed is run by a small machine-learning model, written from scratch. It lives inside this page and forgets you when you close it.</p>
+        <ol class="steps">
+          <li><h3>It never reads the posts</h3><p>There are 72 of them: six topics, each written in four moods. The model only sees those two labels and the number of words, so it can tell stopping for money apart from stopping for worry.</p></li>
+          <li><h3>It learns from each pause</h3><p>After every post it updates how much each topic and mood holds you, how erratic you are, and how unsure it still is. Quick skips count too. This is called Bayesian linear regression.</p></li>
+          <li><h3>It places a bet</h3><p>It imagines one believable version of you and shows what that person would stop for. About one post in five is random, so it keeps testing. This is called Thompson sampling.</p></li>
+          <li><h3>Undo runs it all again</h3><p>Same luck, with one pause swapped for your usual one. Posts you never saw get your usual pause too, so treat the new route as a rough estimate.</p></li>
+        </ol>
+        <h3>What it cannot know</h3>
+        <p class="measure">A pause is not the same as liking something. You might have been confused, distracted or reading slowly. In tests on simulated visitors it was right for 98% of those with a strong habit, but only 60% when they were also very erratic, and 35% when the habit was faint. Real people are messier still.</p>
+        <div class="again">
+          <button class="button" id="again" type="button">Scroll a new feed</button>
+          <p id="dare"></p>
+        </div>
+        <footer>
+          <p>Every post and person here is invented. Claude, an AI, helped come up with the idea, wrote most of the code and drafted the posts. Two projects that explore the same idea: <a href="https://www.raspberrypi.org/blog/how-ai-shapes-your-feed-an-explainable-social-media-simulator-for-the-classroom/">Somekone</a>, a feed simulator for classrooms, and <a href="https://www.mozillafoundation.org/en/blog/the-best-way-to-understand-an-algorithm-build-one/">The Algorithm</a>, backed by Mozilla.</p>
+        </footer>
+      </section>
+    </article>
+  </main>
+
+  <script src="js/model.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/lettering.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // On a bad connection a file can go missing. Try once more, then say so.
+    if (!document.documentElement.dataset.ready) {
+      if (location.hash === '#again') document.querySelector('.start-words').textContent = 'Part of this page did not load. Check your connection, then refresh.';
+      else { location.hash = 'again'; location.reload(); }
+    }
+  </script>
+</body>
+</html>

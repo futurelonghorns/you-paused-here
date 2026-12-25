@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checks for You Paused Here</title>
+  <style>
+    body { font: 17px/1.5 "Avenir Next", Avenir, "Segoe UI", Roboto, system-ui, sans-serif; color: #2b0f3a; max-width: 52em; margin: 40px auto; padding: 0 22px; }
+    h1 { font-size: 34px; line-height: 1.1; } h2 { margin-top: 48px; }
+    li { margin: 5px 0; } .bad { color: #b00020; font-weight: 700; }
+    button { font: inherit; font-weight: 700; color: #fff; background: #e5007d; border: 0; border-radius: 99px; padding: 12px 22px; cursor: pointer; }
+    table { border-collapse: collapse; margin-top: 20px; } th, td { text-align: left; vertical-align: top; padding: 9px 18px 9px 0; border-bottom: 1px solid #ccd3e0; } td { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <h1 id="score">Running the checks</h1>
+  <ol id="results"></ol>
+  <h2>How often is the guess right?</h2>
+  <p>This sends pretend visitors through the real feed. Each one has a habit we already know, so the guess can be marked. Real people are messier than this.</p>
+  <button id="crowd" type="button">Send 600 pretend visitors</button>
+  <table id="table" hidden>
+    <thead><tr><th>Their habit</th><th>Right</th><th>Wrong</th><th>No guess</th><th>Posts swapped by undoing the top pin</th><th>By undoing any one pause</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script src="js/model.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/crowd.js"></script>
+  <script>
+    const outcome = Tests.run();
+    document.getElementById('score').textContent = `${outcome.passed} of ${outcome.total} checks passed`;
+    document.getElementById('results').replaceChildren(...outcome.results.map(r => Object.assign(document.createElement('li'), { className: r.passed ? '' : 'bad', textContent: r.passed ? r.name : `Failed: ${r.name}. ${r.why}` })));
+    document.getElementById('crowd').addEventListener('click', async event => {
+      const button = event.target, body = document.querySelector('#table tbody');
+      button.disabled = true; body.replaceChildren(); document.getElementById('table').hidden = false;
+      for (const [name, hold, wobble] of [['Stops 2.5 times as long for one thing', 2.5, 0.45], ['The same, but very erratic', 2.5, 0.8], ['No habit', 1, 0.45], ['No habit, very erratic', 1, 0.8]]) {
+        const people = [];
+        for (let seed = 1; seed <= 150; seed++) {
+          people.push(Crowd.person(seed, hold, wobble));
+          if (seed % 10 === 0) { button.textContent = `${name}: ${seed} of 150`; await new Promise(r => setTimeout(r)); }
+        }
+        const s = Crowd.summary(people), row = body.insertRow();
+        for (const cell of [name, `${s.right}%`, `${s.wrong}%`, `${s.refused}%`, s.pinChanges, s.anyChanges]) row.insertCell().textContent = cell;
+      }
+      button.textContent = 'Send them again'; button.disabled = false;
+    });
+  </script>
+</body>
+</html>
