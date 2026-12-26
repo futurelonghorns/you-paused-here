@@ -21,9 +21,9 @@ It is made for students, and for anyone who teaches or talks to them about feeds
 3. **You see its guess** about what holds you, the pauses behind it, how sure it is, and how many seconds it needed. With too little evidence it says so and does not guess.
 4. **You undo a pause.** The feed runs again with the same luck and that one pause made ordinary, and the posts that would have been swapped flip over on the map.
 
-![A route map of 24 posts. Five pauses, 21 seconds in total, have been undone. Ten posts are swapped, and worry posts drop from 11 to 4, which is an even mix.](images/undo.jpg)
+![A route map of 24 posts. Five pauses, 21 seconds in total, have been undone. Ten posts are swapped, and worry posts drop from 11 to 4, which is their even share.](images/undo.jpg)
 
-That picture is the built-in example: a pretend visitor who lingered on worrying posts. By the model's own estimate, five pauses, 21 seconds in total, were the difference between an even mix and a feed that was mostly worry.
+That picture is the built-in example: a pretend visitor who lingered on worrying posts. Worry was 11 of the feed's 16 picks. By the model's own estimate, without five of those pauses, 21 seconds in total, it might have been 4, which is its even share. The rest of that feed would still have been uneven.
 
 On the map, grey is the even mix everyone starts with, magenta is what the feed chose, and blue is what it might have chosen instead. Many cockpit displays [use magenta](https://www8.garmin.com/manuals/webhelp/GUID-1FA95EDE-BA0A-4000-B109-7E73945389F7/EN-US/GUID-B64A5FB6-7EBD-4CB9-B72C-FA3BE45DF425.html) for the route they are guiding you along, which is where the colour comes from.
 
@@ -100,7 +100,7 @@ What this one tries to add is the undo, keeping topic and mood apart, and a mode
 
 ## How AI was used
 
-Claude, an AI assistant made by Anthropic, helped come up with the idea, wrote most of the code and drafted the posts. A student set the brief, made the decisions and is responsible for the result. No AI service runs while you use the page.
+Claude, an AI assistant made by Anthropic, helped come up with the idea, wrote the code and drafted the posts. A student set the brief, made the decisions and is responsible for the result. No AI service runs while you use the page.
 
 Every post and person in the feed is invented.
 
